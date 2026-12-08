@@ -117,11 +117,24 @@ No. Covers are a separate specification (spine width depends on page count and p
 
 ---
 
-## 8. Gig image brief (3 images, 1280×769)
+## 8. Gig images — already generated (1280×769, PNG)
 
-1. **Before/after gutter visual**: left half shows text running into the binding shadow, right half shows the same page with the correct 0.5" gutter. Caption: "Same book. 0.2\" vs 0.5\" inside margin."
-2. **The report screenshot**: an actual output block with `✗ [FAIL] 装订线（内边距）: 要求 ≥0.375 in，60 页不足 / 页码：[1,2,3…]`. Caption: "Every failing page, by number."
-3. **The rules table**: trim / page-count tiers / gutter values / bleed. Caption: "Every threshold is from KDP's own spec page."
+| file | what it shows | why it works |
+|---|---|---|
+| `gig/img1_gutter.png` | 0.2″ vs 0.5″ inside margin side by side, with the binding shadow drawn to scale | the problem is visible in one second, no reading required |
+| `gig/img2_report.png` | real terminal output: `✗ FAIL — needs ≥0.5 in for 300 pages / 248 pages fall short` + the page list + fix line | proves the output is concrete, not a promise |
+| `gig/img3_rules.png` | the five gutter tiers and the bleed geometry table with the source line | signals "these numbers come from the spec, not from me" |
+
+HTML sources are in `gig/img_src/` — edit the text there and re-render with:
+
+```bash
+google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+  --force-device-scale-factor=1 --window-size=1280,769 \
+  --screenshot="$PWD/gig/img1_gutter.png" "file://$PWD/gig/img_src/img1_gutter.html"
+```
+
+Vision QA: `python3 gig/see_gig.py gig/img1_gutter.png gig/img2_report.png gig/img3_rules.png`
+(round 1 caught clipped captions in img1 and a buried verdict in img2; both fixed before delivery).
 
 ---
 
