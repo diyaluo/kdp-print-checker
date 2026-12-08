@@ -32,34 +32,20 @@ kdp, paperback, book formatting, pdf check, print layout
 
 ---
 
-## 4. Description (paste as-is)
+## 4. Description (paste as-is — 1136 / 1200 chars, Fiverr hard limit)
 
 ```
-Your interior PDF passes KDP's upload check — and then the printed proof comes back with text disappearing into the gutter, or an image that looks soft because it was 180 DPI.
+Your interior PDF passed KDP's upload check — then the proof came back with text lost in the gutter, or an image that looks soft because it was 180 DPI.
 
-Both failures are pure geometry, and KDP publishes the exact numbers. I measure your file against them and hand you a page-by-page list.
+Both failures are pure geometry, and KDP publishes the exact numbers. I measure your file against them and give you a page-by-page list: what is wrong, what you have, what KDP requires.
 
-WHAT I CHECK (every threshold from KDP's own help page, not from a blog)
-• Trim size — whether your page matches one of KDP's 16 paperback trims, with or without bleed
-• Page count limits — these differ per trim (a 6×9 goes to 828 pages, an 8.5×11 stops at 590)
-• Inside margin / gutter — 0.375" up to 150 pages, 0.5" up to 300, 0.625" up to 500, 0.75" up to 700, 0.875" above that
-• Outside, top and bottom margins — at least 0.25", or 0.375" when you have elements that bleed
-• Mirror margins — whether your odd and even pages actually mirror (this is the #1 cause of one side looking cramped)
-• Bleed geometry — with bleed, 6×9 becomes 6.125×9.25: 0.125" on top, bottom and outside; the binding edge is never trimmed
-• Font embedding — every font must be embedded
-• Image resolution — anything under 300 DPI gets flagged with its page number
-• Encryption — a permissions-password PDF is rejected outright
+I check 9 points: trim and page-size consistency, inside margin for your page-count tier, outside/top/bottom margins, bleed geometry and trim offset, mirror margins, embedded fonts, image DPI per page, page-count ceiling for your trim, encryption flags.
 
-WHAT YOU GET
-A report listing every failing page by number, the measured value next to the required value, and the fix in the tool you actually use (Word: Layout → Margins → Gutter + Mirror margins; InDesign: Bleed and Slug; or your PDF export settings). Machine-readable CSV included.
+You get a PDF report plus a CSV. Every failing page is numbered, with measured vs required, and the fix written for Word, Vellum, Canva or InDesign.
 
-WHAT I DON'T DO
-I don't redesign your book, rewrite your text, or touch your cover. I don't promise "Amazon will accept it" — nobody can promise that honestly. What I do promise: every item I check traces to KDP's published specification, and I re-run the identical checks after you fix, until all of them are green.
+Why not a $20 "I will fix it for you" seller? They repair inside InDesign. If you built the book yourself in Word, Vellum or Canva, that service cannot open what you never made. You need to know which numbers are wrong and what to set them to.
 
-WHY ME
-I built the checker myself and it ships with a self-test suite: 6 sample PDFs, one per rule, each with a known correct verdict. If a rule fires, it is reproducible — not an opinion.
-
-Send your PDF and I'll tell you exactly which pages break which rule.
+I do not design, typeset or rewrite your book, and nobody can promise Amazon accepts it. I tell you precisely where it breaks the published spec.
 ```
 
 ---
