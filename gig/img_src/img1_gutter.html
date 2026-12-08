@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1280px; height:769px; overflow:hidden; background:#f7f8fa;
+         font-family:"Liberation Sans","DejaVu Sans",sans-serif; color:#12213a; }
+  .wrap { padding:34px 0 0; }
+  .head { padding:0 56px; }
+  .eyebrow { font-size:14px; letter-spacing:.22em; text-transform:uppercase; color:#6b7a90; font-weight:700; }
+  h1 { font-size:35px; line-height:1.16; margin-top:7px; font-weight:800; letter-spacing:-.5px; }
+  h1 em { font-style:normal; color:#b23b3b; }
+  .stage { display:flex; justify-content:center; gap:88px; margin-top:24px; }
+  .col { width:326px; }
+  .page { position:relative; width:326px; height:462px; background:#fff; border:1px solid #d7dee8;
+          box-shadow:0 8px 26px rgba(18,33,58,.11); overflow:hidden; }
+  .line { position:absolute; height:6px; border-radius:2px; background:#c9d3e0; }
+  .line.short { background:#dbe3ec; }
+  .spine { position:absolute; left:0; top:0; bottom:0; }
+  .shadow { background:linear-gradient(to right, rgba(10,18,32,.62) 0%, rgba(10,18,32,.30) 48%, rgba(10,18,32,0) 100%); }
+  .marker { position:absolute; top:0; bottom:0; width:2px; background:#1f6feb; }
+  .cap { margin-top:14px; font-size:19px; font-weight:700; line-height:1.25; }
+  .cap span { display:block; font-size:14.5px; font-weight:400; color:#5b6b80; margin-top:5px; line-height:1.42; }
+  .bad .cap { color:#b23b3b; }
+  .good .cap { color:#1f6f43; }
+  .foot { position:absolute; left:56px; right:56px; bottom:20px;
+          border-top:1px solid #dde4ee; padding-top:11px; font-size:14.5px; color:#6b7a90;
+          display:flex; justify-content:space-between; }
+  .foot b { color:#12213a; }
+</style></head>
+<body><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">KDP interior check</div>
+    <h1>Same page. Same text. One number decides<br>if it <em>survives the binding.</em></h1>
+  </div>
+
+  <div class="stage">
+    <div class="col bad">
+      <div class="page">
+        <div class="shadow spine" style="width:118px"></div>
+        <script>
+          document.write(Array.from({length:26},(_,i)=>{
+            const top = 30 + i*16.4;
+            const w = (i%5===3) ? 188 : 284;
+            return `<div class="line ${i%5===3?'short':''}" style="left:11px;top:${top}px;width:${w}px"></div>`;
+          }).join(''));
+        </script>
+        <div class="marker" style="left:11px"></div>
+      </div>
+      <div class="cap">0.2″ inside margin
+        <span>Text sits inside the curve — reason #1 a printed proof comes back unreadable.</span></div>
+    </div>
+
+    <div class="col good">
+      <div class="page">
+        <div class="shadow spine" style="width:46px; opacity:.5"></div>
+        <script>
+          document.write(Array.from({length:26},(_,i)=>{
+            const top = 30 + i*16.4;
+            const w = (i%5===3) ? 158 : 250;
+            return `<div class="line ${i%5===3?'short':''}" style="left:27px;top:${top}px;width:${w}px"></div>`;
+          }).join(''));
+        </script>
+        <div class="marker" style="left:27px"></div>
+      </div>
+      <div class="cap">0.5″ inside margin
+        <span>KDP's minimum for 151–300 pages — measured to the text, not the page box.</span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Every threshold from <b>KDP's own spec page</b></div>
+    <div><b>9 checks</b> · every failing page listed</div>
+  </div>
+</div></body></html>

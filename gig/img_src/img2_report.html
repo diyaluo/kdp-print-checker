@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1280px; height:769px; overflow:hidden; background:#0d1420;
+         font-family:"Liberation Sans","DejaVu Sans",sans-serif; color:#d7e0ec; }
+  .win { padding:34px 52px; height:100%; display:flex; flex-direction:column; }
+  .bar { display:flex; align-items:center; gap:10px; font-size:14px; color:#7d8ea6; }
+  .dot { width:11px; height:11px; border-radius:50%; }
+  .title { margin-left:12px; font-family:"DejaVu Sans Mono",monospace; font-size:15px; color:#9fb0c6; }
+  .badge { position:absolute; right:52px; top:34px; font-size:12.5px; letter-spacing:.16em;
+           text-transform:uppercase; color:#0d1420; background:#56d364; padding:6px 12px;
+           border-radius:3px; font-weight:800; }
+  .cmd { margin-top:24px; font-family:"DejaVu Sans Mono",monospace; font-size:24px; color:#8fd18f; }
+  .cmd b { color:#f4f7fb; }
+
+  .verdictbox { margin-top:26px; display:flex; align-items:flex-start; gap:26px;
+                border-left:5px solid #ff7b72; padding:6px 0 6px 24px; }
+  .x { font-size:74px; line-height:.92; color:#ff7b72; font-weight:800; }
+  .vtext .vl { font-size:15px; letter-spacing:.18em; text-transform:uppercase; color:#ff9d95; font-weight:800; }
+  .vtext .v1 { font-size:40px; font-weight:800; color:#ffffff; margin-top:6px; letter-spacing:-.5px; }
+  .vtext .v2 { font-size:27px; color:#ffb3ad; margin-top:6px; font-weight:700; }
+
+  .mono { font-family:"DejaVu Sans Mono",monospace; }
+  .pages { margin-top:26px; font-size:20px; color:#ffa198; }
+  .fix { margin-top:10px; font-size:20px; color:#9fd0ff; }
+
+  .passrow { margin-top:auto; border-top:1px solid #22304a; padding-top:20px;
+             display:flex; gap:34px; font-size:19px; }
+  .ok { color:#56d364; }
+  .warn { color:#e3b341; }
+  .ok b, .warn b { color:#e8eef7; font-weight:600; }
+</style></head>
+<body><div class="win">
+  <div class="bar">
+    <span class="dot" style="background:#ff5f57"></span>
+    <span class="dot" style="background:#febc2e"></span>
+    <span class="dot" style="background:#28c840"></span>
+    <span class="title">kdp_check.py — interior.pdf (300 pages, 6×9)</span>
+  </div>
+  <div class="badge">real output</div>
+
+  <div class="cmd">$ <b>python3 kdp_check.py</b> interior.pdf</div>
+
+  <div class="verdictbox">
+    <div class="x">✗</div>
+    <div class="vtext">
+      <div class="vl">Fail — inside margin</div>
+      <div class="v1">Needs ≥ 0.5 in for 300 pages</div>
+      <div class="v2">248 pages fall short</div>
+    </div>
+  </div>
+
+  <div class="mono pages">pages: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 …]</div>
+  <div class="mono fix">fix: set gutter to 0.5 in and enable mirror margins</div>
+
+  <div class="passrow">
+    <div class="ok">✓ <b>trim</b> 6×9 standard</div>
+    <div class="ok">✓ <b>300 pages</b> in 24–828</div>
+    <div class="ok">✓ <b>fonts</b> all 6 embedded</div>
+    <div class="warn">! <b>3 images</b> under 300 DPI</div>
+  </div>
+</div></body></html>

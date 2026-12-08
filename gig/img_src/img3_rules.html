@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1280px; height:769px; overflow:hidden; background:#ffffff;
+         font-family:"Liberation Sans","DejaVu Sans",sans-serif; color:#12213a; }
+  .wrap { padding:42px 56px 0; }
+  .eyebrow { font-size:14px; letter-spacing:.22em; text-transform:uppercase; color:#7a8798; font-weight:700; }
+  h1 { font-size:36px; font-weight:800; margin-top:8px; letter-spacing:-.4px; }
+  h1 span { color:#1f6feb; }
+  table { width:100%; border-collapse:collapse; margin-top:22px; }
+  th { text-align:left; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:#7a8798;
+       font-weight:700; padding:0 0 10px; border-bottom:2px solid #12213a; }
+  td { padding:13px 0; border-bottom:1px solid #e6ebf2; font-size:21px; }
+  td.k { color:#5b6b80; font-size:19px; width:34%; }
+  td.v { font-weight:800; font-variant-numeric:tabular-nums; }
+  .hl td { background:#f2f7ff; }
+  .hl td.v { color:#1f6feb; }
+  .right { text-align:right; }
+  .blocks { display:flex; gap:32px; margin-top:46px; }
+  .block { flex:1; border-left:3px solid #12213a; padding:2px 0 2px 16px; }
+  .block .lb { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#7a8798; font-weight:700; }
+  .block .val { font-size:22px; font-weight:800; margin-top:6px; }
+  .block .sub { font-size:15px; color:#5b6b80; margin-top:5px; line-height:1.4; }
+  .foot { position:absolute; left:56px; right:56px; bottom:28px; font-size:14px; color:#8b97a8;
+          border-top:1px solid #e6ebf2; padding-top:12px; display:flex; justify-content:space-between; }
+</style></head>
+<body><div class="wrap">
+  <div class="eyebrow">The numbers KDP actually enforces</div>
+  <h1>Inside margin grows with page count — <span>not with your design taste</span></h1>
+
+  <table>
+    <tr><th>Page count</th><th>Inside / gutter</th><th class="right">Outside margin (no bleed)</th><th class="right">With bleed</th></tr>
+    <tr><td class="k">24 – 150</td><td class="v">0.375 in</td><td class="v right">0.25 in</td><td class="v right">0.375 in</td></tr>
+    <tr class="hl"><td class="k">151 – 300</td><td class="v">0.500 in</td><td class="v right">0.25 in</td><td class="v right">0.375 in</td></tr>
+    <tr><td class="k">301 – 500</td><td class="v">0.625 in</td><td class="v right">0.25 in</td><td class="v right">0.375 in</td></tr>
+    <tr><td class="k">501 – 700</td><td class="v">0.750 in</td><td class="v right">0.25 in</td><td class="v right">0.375 in</td></tr>
+    <tr><td class="k">701 – 828</td><td class="v">0.875 in</td><td class="v right">0.25 in</td><td class="v right">0.375 in</td></tr>
+  </table>
+
+  <div class="blocks">
+    <div class="block">
+      <div class="lb">Bleed geometry</div>
+      <div class="val">6 × 9 in → 6.125 × 9.25 in</div>
+      <div class="sub">0.125 in on top, bottom and outside. The binding edge is never trimmed.</div>
+    </div>
+    <div class="block">
+      <div class="lb">Page limits differ by trim</div>
+      <div class="val">6×9 → 828 · 8.5×11 → 590</div>
+      <div class="sub">8.25×8.25 caps at 800, A4 at 780. Picking a trim also picks your ceiling.</div>
+    </div>
+    <div class="block">
+      <div class="lb">Measured to the text</div>
+      <div class="val">Not to the page box</div>
+      <div class="sub">A 0.5 in margin in Word means text, not the paper edge. That gap is where files pass upload and fail in print.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Source: KDP Help — <i>Set Trim Size, Bleed, and Margins</i></div>
+    <div>9 checks · page-by-page report · fix instructions for Word &amp; InDesign</div>
+  </div>
+</div></body></html>
