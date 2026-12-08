@@ -18,6 +18,9 @@
 | Fiverr gig 文案 | ✅ `gig/fiverr_gig_en.md`（标题/描述/三档定价/6 条 FAQ/买家要求/配图 brief/合规红线） |
 | Fiverr 上架操作流程 | ✅ `gig/上架操作流程.md`（阶段 0–5，含交付 SOP 与定价表） |
 | Fiverr gig 实际上架 | ⬜ 需用户登录 Fiverr（我无法代登录） |
+| Fiverr 官方 MCP 实测 | ✅ 23 工具、无鉴权、服务器可直连（`www` 403 但 `mcp.fiverr.com` 通） |
+| 竞品监控 cron | ✅ `92424ae56d6e` 每周一 11:07，no_agent，无变化静默；台账 `state/fiverr_competitor.jsonl` |
+| 真实市场基线 | ✅ 113 个报价：全档中位 $45 / BASIC 中位 $20；竞品 `ns_creative` 1020 单已占位，档位 $20/$30 |
 
 ## 九项断言与官方阈值
 - trim size：16 种平装之一（含/不含出血）
