@@ -66,9 +66,14 @@ Send your PDF and I'll tell you exactly which pages break which rule.
 
 ## 5. Packages
 
+> **定价依据（2026-12-08 Fiverr 官方 MCP 实测，113 个真实报价 / 9 个卖家）**：
+> 全档中位 $45、p25 $25、p75 $75；**BASIC 入门档中位 $20**（$5–$150 分布）。
+> 头部竞品 `ns_creative`（1020 单 / 4.9 分）的档位是 **$20 / $30 / 更高**，且带 approval guarantee。
+> 我们 0 单 0 评价，Basic 必须站到 $20 附近才有被点的可能；**原拟 $45/$95/$185 是市场的 2–3 倍，站不住**。
+
 | | **Basic — Audit** | **Standard — Audit + Fix Guide + Recheck** | **Premium — Full Compliance** |
 |---|---|---|---|
-| Price | **$45** | **$95** | **$185** |
+| Price | **$19** | **$49** | **$99** |
 | Name | `Page-by-page compliance report` | `Report + exact fix instructions + recheck` | `Full compliance + template + priority` |
 | Interior pages | up to 300 | up to 600 | up to 900 |
 | Delivery | 1 day | 2 days | 1 day (priority) |
@@ -82,6 +87,12 @@ Package descriptions (one line each, for the package card):
 - **Basic**: "9-point check against KDP's published spec. Every failing page listed with measured vs required value, plus the fix. PDF + CSV."
 - **Standard**: "Adds per-page fix instructions for Word or InDesign, and I re-run the same checks after you fix until they're green."
 - **Premium**: "Adds a compliant page-size and mirror-margin template matched to your trim and page count, priority turnaround, and two re-checks."
+
+**Why we can charge while cheaper sellers exist** — the one line that must appear in the
+description and in every message: *the top sellers in this niche fix your file for you in InDesign.
+If you laid your book out in Word, Vellum or Canva and own no InDesign, nobody's $30 fix applies to
+your file. What you need is to know exactly which numbers are wrong and what to set them to — that is
+what this gig sells.*
 
 ---
 

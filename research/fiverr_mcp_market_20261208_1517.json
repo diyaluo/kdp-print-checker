@@ -1,0 +1,418 @@
+[
+  {
+    "label": "A_宽泛排版",
+    "brief": "KDP book formatting for a paperback",
+    "filters": null,
+    "sellers": [
+      {
+        "username": "lyubomyr",
+        "name": "Lyubomyr Y",
+        "country": "Ukraine",
+        "rating": 4.9,
+        "reviews": 7307,
+        "orders": 10501,
+        "response_h": 1,
+        "one_liner": "What's your story in one line?",
+        "relevant_skills": [
+          "Book formatting",
+          "KDP",
+          "EPUB",
+          "Kindle formatting",
+          "Amazon Kindle"
+        ],
+        "n_skills": 5
+      },
+      {
+        "username": "cebooker",
+        "name": "Chinthaka",
+        "country": "Sri Lanka",
+        "rating": 4.9,
+        "reviews": 14096,
+        "orders": 18680,
+        "response_h": 2,
+        "one_liner": "Professional Ebook and Cover Designer",
+        "relevant_skills": [
+          "eBook cover design",
+          "Amazon Kindle",
+          "eBook design"
+        ],
+        "n_skills": 5
+      },
+      {
+        "username": "maria_latif1",
+        "name": "Maria Latif",
+        "country": "Pakistan",
+        "rating": 5,
+        "reviews": 41,
+        "orders": 47,
+        "response_h": 1,
+        "one_liner": "Graphic Designer and Book Formatter",
+        "relevant_skills": [
+          "Book formatting",
+          "Book & eBook writing",
+          "EPUB",
+          "Book design"
+        ],
+        "n_skills": 15
+      },
+      {
+        "username": "noman0103",
+        "name": "Noman Shahid",
+        "country": "Pakistan",
+        "rating": 4.8,
+        "reviews": 263,
+        "orders": 474,
+        "response_h": 1,
+        "one_liner": "Book and eBook Formatting for Amazon KDP",
+        "relevant_skills": [
+          "Kindle formatting",
+          "Book design",
+          "Book formatting",
+          "EPUB",
+          "eBook editing",
+          "Convert to an eBook",
+          "KDP",
+          "Amazon Kindle",
+          "Book editing"
+        ],
+        "n_skills": 16
+      },
+      {
+        "username": "pacoandzoe",
+        "name": "Maya L.",
+        "country": "United States",
+        "rating": 5,
+        "reviews": 10,
+        "orders": 16,
+        "response_h": 0,
+        "one_liner": "Professional KDP Book Formatting for Authors",
+        "relevant_skills": [
+          "Book & eBook writing",
+          "Book publishing",
+          "Book formatting",
+          "KDP"
+        ],
+        "n_skills": 6
+      }
+    ]
+  },
+  {
+    "label": "B_我们的定位",
+    "brief": "someone to check my paperback PDF for print compliance before I upload it to KDP: margins, bleed, embedded fonts, page count",
+    "filters": null,
+    "sellers": [
+      {
+        "username": "olat_value",
+        "name": "Olat ",
+        "country": "Nigeria",
+        "rating": 5,
+        "reviews": 11,
+        "orders": 10,
+        "response_h": 1,
+        "one_liner": "Amazon KDP Book Formatter Children's Books, Paperback And Hardcove",
+        "relevant_skills": [
+          "KDP",
+          "Book formatting",
+          "Children's book & eBook writing",
+          "PDF editing",
+          "Book design",
+          "Book layout design"
+        ],
+        "n_skills": 12
+      },
+      {
+        "username": "robin_zone",
+        "name": "Aleksandr",
+        "country": "France",
+        "rating": 3.5,
+        "reviews": 2,
+        "orders": 2,
+        "response_h": 1,
+        "one_liner": "Prepress Specialist and Print Production Expert",
+        "relevant_skills": [
+          "Print production",
+          "Print layout preparation",
+          "Typesetting",
+          "Digital printing",
+          "Large format printing",
+          "Offset printing"
+        ],
+        "n_skills": 18
+      },
+      {
+        "username": "sriramindesign",
+        "name": "Sriram",
+        "country": "India",
+        "rating": 5,
+        "reviews": 8,
+        "orders": 13,
+        "response_h": 0,
+        "one_liner": "Adobe InDesign Expert Professional Book Formatting Specialist",
+        "relevant_skills": [
+          "Print design",
+          "KDP",
+          "Book formatting"
+        ],
+        "n_skills": 5
+      },
+      {
+        "username": "ns_creative",
+        "name": "Nazrul",
+        "country": "Bangladesh",
+        "rating": 4.9,
+        "reviews": 695,
+        "orders": 1020,
+        "response_h": 6,
+        "one_liner": "I take care of your project",
+        "relevant_skills": [
+          "PDF conversion",
+          "Amazon Kindle",
+          "Book design",
+          "Book formatting",
+          "PDF editing",
+          "EPUB",
+          "Typesetting",
+          "Adobe PDF",
+          "Book cover design",
+          "Book layout design",
+          "eBook cover design",
+          "Kindle cover design"
+        ],
+        "n_skills": 24
+      },
+      {
+        "username": "annajonestu",
+        "name": "Anna Jones",
+        "country": "Philippines",
+        "rating": 4.9,
+        "reviews": 176,
+        "orders": 239,
+        "response_h": 1,
+        "one_liner": "Book Interior Designer Expert",
+        "relevant_skills": [
+          "Book publishing"
+        ],
+        "n_skills": 6
+      }
+    ]
+  },
+  {
+    "label": "C_纯技术词",
+    "brief": "PDF preflight compliance check against Amazon KDP print specifications",
+    "filters": null,
+    "sellers": [
+      {
+        "username": "robin_zone",
+        "name": "Aleksandr",
+        "country": "France",
+        "rating": 3.5,
+        "reviews": 2,
+        "orders": 2,
+        "response_h": 1,
+        "one_liner": "Prepress Specialist and Print Production Expert",
+        "relevant_skills": [
+          "Print production",
+          "Print layout preparation",
+          "Typesetting",
+          "Digital printing",
+          "Large format printing",
+          "Offset printing"
+        ],
+        "n_skills": 18
+      },
+      {
+        "username": "sriramindesign",
+        "name": "Sriram",
+        "country": "India",
+        "rating": 5,
+        "reviews": 8,
+        "orders": 13,
+        "response_h": 0,
+        "one_liner": "Adobe InDesign Expert Professional Book Formatting Specialist",
+        "relevant_skills": [
+          "Print design",
+          "KDP",
+          "Book formatting"
+        ],
+        "n_skills": 5
+      },
+      {
+        "username": "annajonestu",
+        "name": "Anna Jones",
+        "country": "Philippines",
+        "rating": 4.9,
+        "reviews": 176,
+        "orders": 239,
+        "response_h": 1,
+        "one_liner": "Book Interior Designer Expert",
+        "relevant_skills": [
+          "Book publishing"
+        ],
+        "n_skills": 6
+      },
+      {
+        "username": "ns_creative",
+        "name": "Nazrul",
+        "country": "Bangladesh",
+        "rating": 4.9,
+        "reviews": 695,
+        "orders": 1020,
+        "response_h": 6,
+        "one_liner": "I take care of your project",
+        "relevant_skills": [
+          "PDF conversion",
+          "Amazon Kindle",
+          "Book design",
+          "Book formatting",
+          "PDF editing",
+          "EPUB",
+          "Typesetting",
+          "Adobe PDF",
+          "Book cover design",
+          "Book layout design",
+          "eBook cover design",
+          "Kindle cover design"
+        ],
+        "n_skills": 24
+      },
+      {
+        "username": "belovedmide",
+        "name": "John Julius A.",
+        "country": "Nigeria",
+        "rating": 4.9,
+        "reviews": 1422,
+        "orders": 2024,
+        "response_h": 1,
+        "one_liner": "Professional Book Editing, Formatting, and Publishing Consultant",
+        "relevant_skills": [
+          "Literary fiction book & eBook writing",
+          "EPUB",
+          "Book formatting",
+          "eBook editing",
+          "Book editing",
+          "KDP"
+        ],
+        "n_skills": 10
+      }
+    ]
+  },
+  {
+    "label": "D_带预算过滤",
+    "brief": "check my book interior PDF against KDP print specs",
+    "filters": {
+      "budget": {
+        "max": 100
+      }
+    },
+    "sellers": []
+  },
+  {
+    "label": "E_临近类目",
+    "brief": "Amazon KDP paperback interior layout and typesetting 6x9",
+    "filters": null,
+    "sellers": [
+      {
+        "username": "autru_vich",
+        "name": "Autru Vich",
+        "country": "Peru",
+        "rating": 5,
+        "reviews": 161,
+        "orders": 248,
+        "response_h": 1,
+        "one_liner": "Illustrated ebooks, book trailers and KDP covers",
+        "relevant_skills": [
+          "Children's book & eBook writing",
+          "eBook design",
+          "eBook editing",
+          "eBook cover design",
+          "Book cover design",
+          "Amazon Kindle",
+          "Book trailers",
+          "Cookbooks recipes writing",
+          "Book formatting",
+          "Audiobook production"
+        ],
+        "n_skills": 17
+      },
+      {
+        "username": "derick_holter",
+        "name": "Derick H",
+        "country": "Nigeria",
+        "rating": 5,
+        "reviews": 17,
+        "orders": 17,
+        "response_h": 0,
+        "one_liner": "Professional Ghostwriter and Publish Ready Book Specialist",
+        "relevant_skills": [
+          "Book formatting",
+          "Book publishing",
+          "Book & eBook writing",
+          "Book editing",
+          "Kindle formatting"
+        ],
+        "n_skills": 11
+      },
+      {
+        "username": "smith_smith34",
+        "name": "TAIWO AKINTAYO",
+        "country": "Nigeria",
+        "rating": 5,
+        "reviews": 3,
+        "orders": 3,
+        "response_h": 2,
+        "one_liner": "BOOK FORMATTING AND PULISHING",
+        "relevant_skills": [
+          "Book formatting",
+          "Self publishing",
+          "KDP",
+          "Book publishing",
+          "Book layout design",
+          "Kindle formatting",
+          "Book editing",
+          "Book design",
+          "EPUB",
+          "Amazon Kindle",
+          "PDF to Word"
+        ],
+        "n_skills": 16
+      },
+      {
+        "username": "greyscript",
+        "name": "Ogar Emmanuel",
+        "country": "Nigeria",
+        "rating": 5,
+        "reviews": 56,
+        "orders": 67,
+        "response_h": 1,
+        "one_liner": "Adobe InDesign, KDP formatting, EPUB, eBooks, Kindle, mags and catalogs",
+        "relevant_skills": [
+          "Book cover design",
+          "Self publishing",
+          "Kindle formatting",
+          "Book design"
+        ],
+        "n_skills": 19
+      },
+      {
+        "username": "becky_bourke",
+        "name": "Sherine Murad",
+        "country": "Nigeria",
+        "rating": 4.6,
+        "reviews": 53,
+        "orders": 65,
+        "response_h": 1,
+        "one_liner": "Book formatting and amazon KDP book publishing expert",
+        "relevant_skills": [
+          "eBook editing",
+          "Book editing",
+          "KDP",
+          "eBook cover design",
+          "Amazon Kindle",
+          "Kindle formatting",
+          "Book formatting"
+        ],
+        "n_skills": 8
+      }
+    ]
+  }
+]
