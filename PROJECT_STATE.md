@@ -13,7 +13,11 @@
 | fixtures 判定矩阵 | ✅ 7 样本，6 业务样本 6/6 符合（含加密归因） |
 | 真实 PDF 验证 | ✅ 公文 A4 PDF：正确识别 A4 trim、页数 2<24 FAIL、6 字体全嵌入 PASS |
 | GitHub | ✅ https://github.com/diyaluo/kdp-print-checker（public，MIT） |
-| Fiverr gig | ⬜ 未上架（需用户登录 Fiverr） |
+| 通用引擎 check.py + 3 个 spec | ✅ kdp_paperback / pdfa / epub，跨规范判定矩阵 **13/13** 全符合 |
+| PDF/A 实测发现 | ✅ Ghostscript 10.02.1 转 PDF/A **永不写 /OutputIntents**（各种参数组合都试过）→ "导出时选了 PDF/A 预设" ≠ "是 PDF/A" |
+| Fiverr gig 文案 | ✅ `gig/fiverr_gig_en.md`（标题/描述/三档定价/6 条 FAQ/买家要求/配图 brief/合规红线） |
+| Fiverr 上架操作流程 | ✅ `gig/上架操作流程.md`（阶段 0–5，含交付 SOP 与定价表） |
+| Fiverr gig 实际上架 | ⬜ 需用户登录 Fiverr（我无法代登录） |
 
 ## 九项断言与官方阈值
 - trim size：16 种平装之一（含/不含出血）

@@ -69,6 +69,44 @@ no_embed.pdf          1   字体嵌入
 few_pages.pdf         1   页数
 ```
 
+## Specs — one engine, three standards
+
+`kdp_check.py` is the KDP-tuned entry point. `check.py` is the general engine: it reads
+thresholds from a JSON spec, so supporting a new standard is a data file, not code.
+
+```bash
+python3 check.py --list
+python3 check.py --spec kdp_paperback book.pdf     # same 9 checks as kdp_check.py
+python3 check.py --spec pdfa report.pdf            # PDF/A core conformance
+python3 check.py --spec epub book.epub             # EPUB 3 structural integrity
+```
+
+| spec | what it asserts |
+|---|---|
+| `specs/kdp_paperback.json` | trim, page-count tiers, gutter, bleed geometry, margins, mirror margins, fonts, image DPI, encryption |
+| `specs/pdfa.json` | font embedding, no encryption, no JavaScript/XFA, XMP with `pdfaid:part`, OutputIntent |
+| `specs/epub.json` | mimetype first & uncompressed, container.xml, OPF parse, manifest files exist, spine integrity, nav document, image width |
+
+Honest scope note: `pdfa.json` implements the subset that decides most real-world failures.
+It does **not** validate colour-space conformance or transparency — use veraPDF/Preflight for a
+formal PDF/A verdict. `epub.json` does not replace epubcheck for full conformance.
+
+### Found while building the PDF/A spec
+
+Ghostscript 10.02.1 writes `pdfaid:part=2` into XMP but **never writes `/OutputIntents`** — not with
+`-sOutputICCProfile`, not with `-dPDFACompatibilityPolicy=1|2`, not with `-dProcessColorModel`.
+The file looks like PDF/A and fails conformance. `patch_pdfa_fixture.py` shows what a real
+OutputIntent requires (an ICC stream plus the `/OutputIntents` array on the document catalog).
+
+That is the practical value of asserting it: "exported with a PDF/A preset" and "is PDF/A" are two
+different claims.
+
+### Adding a fourth standard
+
+Drop a JSON file in `specs/` with `kind` set to one of `pdf-geometry` / `pdf-archive` /
+`epub-structure`, plus the thresholds and a `rules` map. If the new standard needs a different
+measurement kind, add a `check_*` function in `check.py` and dispatch on `kind`.
+
 ## What this does NOT do
 
 - No aesthetic judgement (no "this looks bad") — that is not assertable.

@@ -1,0 +1,45 @@
+{
+  "name": "kdp_paperback",
+  "title": "Amazon KDP paperback interior",
+  "source": "KDP Help: Set Trim Size, Bleed, and Margins (retrieved 2026-12-08)",
+  "kind": "pdf-geometry",
+  "tolerances": { "inch_eps": 0.02 },
+  "trim_sizes": [
+    { "w": 5.0, "h": 8.0, "pages": [24, 828] },
+    { "w": 5.06, "h": 7.81, "pages": [24, 828] },
+    { "w": 5.25, "h": 8.0, "pages": [24, 828] },
+    { "w": 5.5, "h": 8.5, "pages": [24, 828] },
+    { "w": 6.0, "h": 9.0, "pages": [24, 828] },
+    { "w": 6.14, "h": 9.21, "pages": [24, 828] },
+    { "w": 6.69, "h": 9.61, "pages": [24, 828] },
+    { "w": 7.0, "h": 10.0, "pages": [24, 828] },
+    { "w": 7.44, "h": 9.69, "pages": [24, 828] },
+    { "w": 7.5, "h": 9.25, "pages": [24, 828] },
+    { "w": 8.0, "h": 10.0, "pages": [24, 828] },
+    { "w": 8.25, "h": 6.0, "pages": [24, 800] },
+    { "w": 8.25, "h": 8.25, "pages": [24, 800] },
+    { "w": 8.5, "h": 8.5, "pages": [24, 590] },
+    { "w": 8.5, "h": 11.0, "pages": [24, 590] },
+    { "w": 8.27, "h": 11.69, "pages": [24, 780] }
+  ],
+  "bleed_inch": 0.125,
+  "gutter_by_pages": [
+    { "max_pages": 150, "gutter": 0.375 },
+    { "max_pages": 300, "gutter": 0.5 },
+    { "max_pages": 500, "gutter": 0.625 },
+    { "max_pages": 700, "gutter": 0.75 },
+    { "max_pages": 828, "gutter": 0.875 }
+  ],
+  "outside_margin": { "no_bleed": 0.25, "with_bleed": 0.375 },
+  "rules": {
+    "trim_size": true,
+    "page_size_consistency": true,
+    "page_count_range": true,
+    "gutter": true,
+    "outside_margins": true,
+    "mirror_margins": true,
+    "font_embedding": true,
+    "image_dpi": { "enabled": true, "min": 300, "severity": "WARN" },
+    "encryption": true
+  }
+}

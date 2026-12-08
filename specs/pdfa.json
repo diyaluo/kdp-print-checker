@@ -1,0 +1,23 @@
+{
+  "name": "pdfa",
+  "title": "PDF/A archival compliance (core checks)",
+  "source": "ISO 19005 family, as summarised by veraPDF rule categories; only the machine-checkable subset implemented here",
+  "kind": "pdf-archive",
+  "tolerances": { "inch_eps": 0.02 },
+  "rules": {
+    "font_embedding": true,
+    "encryption": true,
+    "javascript": true,
+    "xmp_metadata": true,
+    "output_intent": true,
+    "transparency": false,
+    "image_dpi": { "enabled": false }
+  },
+  "notes": [
+    "PDF/A requires every font embedded — a standard-14 font left unembedded (Helvetica, Times) fails.",
+    "PDF/A forbids encryption and JavaScript actions.",
+    "PDF/A requires an XMP metadata stream (dc:title, pdfaid:part) and a declared output intent.",
+    "Full PDF/A validation needs veraPDF or Adobe Preflight; this checks the subset that decides the vast majority of real-world failures.",
+    "Transparency and colour-space conformance are NOT asserted here — they need a colour-managed validator; do not report this spec's result as full PDF/A conformance."
+  ]
+}

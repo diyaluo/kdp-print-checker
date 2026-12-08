@@ -1,0 +1,21 @@
+{
+  "name": "epub",
+  "title": "EPUB 3 structural integrity",
+  "source": "EPUB 3.3 spec (W3C) — the subset that machine-checks without a full epubcheck run",
+  "kind": "epub-structure",
+  "rules": {
+    "mimetype_first": true,
+    "container_xml": true,
+    "opf_parse": true,
+    "manifest_files_exist": true,
+    "spine_integrity": true,
+    "nav_document": true,
+    "image_min_pixels": { "enabled": true, "min_width": 800, "severity": "WARN" },
+    "cover_declared": { "enabled": true, "severity": "WARN" }
+  },
+  "notes": [
+    "The first entry in an EPUB zip must be 'mimetype', stored uncompressed, content exactly 'application/epub+zip'.",
+    "epubcheck remains the authority for full conformance; this catches the structural breakage that makes readers refuse to open a file or lose images.",
+    "EPUB has no fixed page size, so print-style margin rules do not apply here — that is why this is a separate spec, not a flag on the KDP one."
+  ]
+}
