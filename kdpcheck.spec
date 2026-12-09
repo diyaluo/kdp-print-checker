@@ -33,23 +33,28 @@ if demo.exists():
     datas.append((str(demo), "samples"))
 
 # ---- poppler：CI 会先把它解压到 build/poppler ----
+# 用 datas 而不是 binaries：binaries 会让 PyInstaller 递归解析每个 dll 的依赖
+# （poppler-glib.dll 依赖 glib/gobject/gio，解析不出来会报警告），而且我们只需要
+# 那几个命令行 exe 本身。原样复制到 _MEIPASS/poppler/ 后，Windows 加载 dll 时
+# 会先找 exe 同目录，pdfinfo.exe 自然能找到自己的 poppler.dll。
 poppler = ROOT / "build" / "poppler"
-binaries = []
 if poppler.exists():
-    for f in poppler.rglob("*"):
-        if f.is_file() and f.suffix.lower() in (".exe", ".dll"):
-            binaries.append((str(f), "poppler"))
-    if not binaries:
-        raise SystemExit(f"poppler dir exists but no exe/dll found: {poppler}")
+    poppler_files = [p for p in poppler.rglob("*") if p.is_file()]
+    if not poppler_files:
+        raise SystemExit(f"poppler dir exists but empty: {poppler}")
+    if not (poppler / "pdfinfo.exe").exists():
+        raise SystemExit(f"pdfinfo.exe not in {poppler}")
+    datas += [(str(p), "poppler") for p in poppler_files]
+    print(f"poppler: {len(poppler_files)} files bundled as data")
 else:
     print("WARNING: build/poppler not found — exe will need system poppler on PATH")
 
 a = Analysis(
     [str(ROOT / "kdp_check.py")],
     pathex=[str(ROOT)],
-    binaries=binaries,
+    binaries=[],          # poppler 走 datas，见上面的注释
     datas=datas,
-    hiddenimports=["check"],
+    hiddenimports=["check", "pypdf", "pdfplumber"],
     hookspath=[],
     runtime_hooks=[],
     excludes=["tkinter", "matplotlib", "numpy", "PIL", "pytest"],

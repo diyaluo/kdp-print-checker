@@ -39,7 +39,15 @@ jobs:
       - name: Install PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller
+          # pypdf 与 pdfplumber 是可选依赖（代码里 try/except ImportError），
+          # 但检查要真正跑起来必须装——否则 exe 里没有它们，pages/margins 会静默跳过
+          pip install pyinstaller pypdf pdfplumber
+
+      - name: Sanity check — the script itself must run before we freeze it
+        shell: pwsh
+        run: |
+          python kdp_check.py "fixtures\bad_gutter_6x9.pdf"
+          if ($LASTEXITCODE -ne 1) { throw "script exit code was $LASTEXITCODE, expected 1 (FAIL found)" }
 
       - name: Build Basic (KDP interior only)
         env:
