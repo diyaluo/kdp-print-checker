@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -91,11 +92,35 @@ class Report:
     specs_source: str = "KDP Help: Set Trim Size, Bleed, and Margins (2026-12-08)"
 
 
+# ---------- 外部工具定位（打包版优先用自带 poppler） ----------
+_POPPLER_SUBDIRS = ("poppler", "poppler/Library/bin", "poppler/bin", "bin")
+
+def _bin(name: str) -> str | None:
+    """定位 poppler 工具：先找打包目录/脚本同目录自带的，再回退系统 PATH。
+
+    冻结版（PyInstaller）解包到 sys._MEIPASS，把 poppler 一起塞进去，
+    这样 Windows 用户双击就能跑，不需要自己装 poppler。
+    """
+    exe = name + (".exe" if os.name == "nt" else "")
+    roots = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        roots.append(meipass)
+    roots.append(os.path.dirname(os.path.abspath(__file__)))
+    for root in roots:
+        for sub in _POPPLER_SUBDIRS:
+            cand = os.path.join(root, sub, exe)
+            if os.path.isfile(cand):
+                return cand
+    return shutil.which(name)
+
+
 def run(cmd: list[str], timeout=120) -> tuple[int, str]:
-    if not shutil.which(cmd[0]):
+    resolved = _bin(cmd[0])
+    if not resolved:
         return 127, f"{cmd[0]} not found"
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run([resolved] + cmd[1:], capture_output=True, text=True, timeout=timeout)
         return p.returncode, (p.stdout or "") + (p.stderr or "")
     except subprocess.TimeoutExpired:
         return 124, "timeout"
@@ -392,7 +417,40 @@ def render(report: Report, as_json: bool) -> int:
     return 0 if not fails else 1
 
 
+def _pause_if_double_click() -> None:
+    """Windows 上双击或拖放运行时，控制台窗口会在程序退出后立刻关闭，
+    用户根本看不到结果。这里在真正的终端里等一下回车（管道/重定向时不阻塞）。"""
+    if os.name != "nt":
+        return
+    try:
+        if sys.stdin and sys.stdin.isatty():
+            input("\nPress Enter to close...")
+    except (EOFError, KeyboardInterrupt):
+        pass
+
+
+USAGE_HINT = """KDP Print Compliance Checker
+
+  Drag a PDF file onto this window to check it, or run:
+
+    {exe} <file.pdf>              check and print the report
+    {exe} <file.pdf> --json       machine-readable output
+    {exe} <file.pdf> --trim 6x9   force trim size (for PDFs that already have bleed)
+    {exe} <file.pdf> --sample 80  sample at most 80 pages (0 = all)
+
+  Nothing is uploaded. The file is read locally and never leaves this computer.
+"""
+
+
 def main() -> int:
+    exe = os.path.basename(sys.argv[0]) or "KDPCheck.exe"
+
+    # 双击运行（无参数）：给提示而不是让 argparse 报错闪一下就没了
+    if len(sys.argv) == 1:
+        print(USAGE_HINT.format(exe=exe))
+        _pause_if_double_click()
+        return 2
+
     ap = argparse.ArgumentParser()
     ap.add_argument("pdf")
     ap.add_argument("--json", action="store_true")
@@ -400,16 +458,25 @@ def main() -> int:
     ap.add_argument("--sample", type=int, default=0, help="抽样页数上限；0=全量")
     args = ap.parse_args()
 
-    if not shutil.which("pdfinfo"):
+    if not os.path.isfile(args.pdf):
+        print(f"File not found: {args.pdf}", file=sys.stderr)
+        _pause_if_double_click()
+        return 2
+
+    if not _bin("pdfinfo"):
         print("检查器自身故障：缺少 poppler-utils（pdfinfo/pdffonts/pdfimages）", file=sys.stderr)
+        _pause_if_double_click()
         return 9  # 独立退出码：自身故障 ≠ 文件不合规
     report = Report(file=args.pdf)
     try:
         check(report, args.pdf, args.trim, args.sample or None)
     except Exception as e:  # noqa: BLE001
         print(f"检查器自身故障：{type(e).__name__}: {e}", file=sys.stderr)
+        _pause_if_double_click()
         return 9
-    return render(report, args.json)
+    rc = render(report, args.json)
+    _pause_if_double_click()
+    return rc
 
 
 if __name__ == "__main__":

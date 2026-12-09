@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1024px;height:768px;font-family:"Liberation Sans","DejaVu Sans",sans-serif;background:#eef1f6;
+     display:flex;align-items:center;justify-content:center;padding:38px}
+.card{width:100%;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(26,35,51,.13);overflow:hidden}
+.bar{padding:15px 26px;border-bottom:1px solid #e6ebf2;display:flex;justify-content:space-between;align-items:center}
+.bar b{font-size:15px;color:#1a2333}
+.bar span{font-size:11px;color:#93a1b5;font-family:monospace}
+.body{padding:24px 26px}
+h3{font-size:12px;color:#1f7a45;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tool{border:1px solid #e3e9f1;border-radius:6px;padding:15px 17px;background:#fcfdfe}
+.tool b{display:block;font-size:13.5px;color:#1a2333;margin-bottom:8px}
+.tool p{font-size:12px;color:#5b6879;line-height:1.65}
+.tool code{background:#f0f3f8;padding:1px 5px;border-radius:3px;font-size:11.5px;color:#2c3e55;
+           font-family:"DejaVu Sans Mono",monospace}
+.full{grid-column:1 / -1;background:#f4f9f5;border-color:#cfe4d4}
+.full p{color:#3d5c46}
+.tag{display:inline-block;background:#e8f2ea;color:#1f7a45;font-size:10.5px;padding:2px 8px;
+     border-radius:10px;margin-left:8px;vertical-align:middle;font-weight:bold;letter-spacing:.03em}
+</style></head><body>
+<div class="card">
+  <div class="bar"><b>The fix, written for the tool you actually used</b><span>same issue · three toolchains</span></div>
+  <div class="body">
+    <h3>Set the gutter to 0.375 in — here is where it lives<span class="tag">RECHECK INCLUDED</span></h3>
+    <div class="grid">
+      <div class="tool">
+        <b>Microsoft Word</b>
+        <p>Layout → Margins → <code>Custom Margins</code> → Gutter <code>0.375 in</code>,
+        position <code>Left</code>. Then tick <code>Mirror margins</code> on the same dialog
+        so odd and even pages get the extra space on the binding side.</p>
+      </div>
+      <div class="tool">
+        <b>Vellum</b>
+        <p>Book Setup → Margins → set <code>Minimum inside margin</code> to <code>0.375 in</code>.
+        Vellum applies it to both recto and verso automatically — no separate mirror setting.</p>
+      </div>
+      <div class="tool">
+        <b>Adobe InDesign</b>
+        <p>Document Setup → Margins → <code>Inside 0.375 in</code>, and tick
+        <code>Facing Pages</code>. If the document is already built, use
+        Layout → Margins and Columns with <code>Enable Layout Adjustment</code>.</p>
+      </div>
+      <div class="tool">
+        <b>Canva Docs / Book template</b>
+        <p>Canva has no gutter control. Export the PDF, then either re-export from a template
+        with wider inside margins, or add the space in the source before export —
+        this is the most common reason Canva books fail KDP print.</p>
+      </div>
+      <div class="tool full">
+        <b>After you fix it — send it back and I re-run the same 9 checks</b>
+        <p>The recheck report confirms the number is met, so you are not uploading a guess.
+        Every failed page keeps its number, so you can verify nothing else moved.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

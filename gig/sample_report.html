@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Liberation Sans","DejaVu Sans",sans-serif; color:#1a2333; font-size:10.5pt; line-height:1.55; }
+  .head { display:flex; justify-content:space-between; align-items:flex-start;
+          border-bottom:2.5px solid #1a2333; padding-bottom:10px; }
+  .head h1 { font-size:19pt; letter-spacing:-.3px; }
+  .head .sub { color:#5d6b80; font-size:9pt; margin-top:2px; }
+  .meta { text-align:right; font-size:8.5pt; color:#5d6b80; line-height:1.7; }
+  .meta b { color:#1a2333; }
+  .verdict { margin-top:16px; display:flex; align-items:center; gap:14px;
+             border:1px solid #e2e7ef; border-left:5px solid #c0392b; background:#fbfcfd; padding:12px 16px; }
+  .verdict .mark { font-size:22pt; color:#c0392b; font-weight:bold; }
+  .verdict .big { font-size:13pt; font-weight:bold; }
+  .verdict .small { font-size:9pt; color:#5d6b80; margin-top:2px; }
+  .counts { margin-left:auto; display:flex; gap:18px; font-size:9pt; text-align:center; }
+  .counts div b { display:block; font-size:15pt; }
+  .c-fail b { color:#c0392b; } .c-warn b { color:#b7791f; } .c-pass b { color:#1f7a45; }
+  h2 { font-size:11pt; margin:20px 0 8px; padding-bottom:4px; border-bottom:1px solid #e2e7ef; }
+  table { width:100%; border-collapse:collapse; font-size:9pt; }
+  th { text-align:left; background:#f2f5f9; padding:6px 8px; font-size:8pt;
+       letter-spacing:.04em; text-transform:uppercase; color:#5d6b80; border-bottom:1px solid #d8e0ea; }
+  td { padding:6px 8px; border-bottom:1px solid #eef1f6; vertical-align:top; }
+  td.rule { font-weight:bold; white-space:nowrap; }
+  .bad { color:#c0392b; font-weight:bold; } .ok { color:#1f7a45; font-weight:bold; }
+  .pages { font-family:"DejaVu Sans Mono",monospace; font-size:8pt; color:#8a5a5a; }
+  .fix { margin-top:10px; background:#fdf7f7; border:1px dashed #e0b4b4; padding:9px 12px; font-size:9pt; }
+  .fix b { color:#c0392b; }
+  .note { margin-top:18px; font-size:8pt; color:#7a8798; border-top:1px solid #e2e7ef; padding-top:8px; line-height:1.6; }
+  .foot { margin-top:14px; display:flex; justify-content:space-between; font-size:8pt; color:#9aa6b6; }
+</style></head>
+<body>
+  <div class="head">
+    <div>
+      <h1>KDP Interior Print Compliance Report</h1>
+      <div class="sub">Measured against Amazon KDP published print specifications</div>
+    </div>
+    <div class="meta">
+      Report <b>#KD-20261208-0413</b><br>
+      File <b>interior_proof.pdf</b><br>
+      Pages <b>60</b> &nbsp;|&nbsp; Trim <b>6.0 × 9.0 in</b><br>
+      Date <b>2026-12-08</b>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="mark">✗</div>
+    <div>
+      <div class="big">Not compliant — 1 blocking issue</div>
+      <div class="small">The file would be rejected or print with text lost in the binding.</div>
+    </div>
+    <div class="counts">
+      <div class="c-fail"><b>1</b>FAIL</div>
+      <div class="c-warn"><b>0</b>WARN</div>
+      <div class="c-pass"><b>5</b>PASS</div>
+    </div>
+  </div>
+
+  <h2>Blocking issue</h2>
+  <table>
+    <tr><th style="width:22%">Rule</th><th style="width:26%">Measured</th><th style="width:26%">KDP requires</th><th>Pages affected</th></tr>
+    <tr>
+      <td class="rule">Inside margin<br>(gutter)</td>
+      <td class="bad">0.200 in</td>
+      <td><b>≥ 0.375 in</b><br><span style="color:#7a8798;font-size:8pt">for 24–150 page books</span></td>
+      <td class="pages">all 60 pages<br>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 …]</td>
+    </tr>
+  </table>
+
+  <div class="fix">
+    <b>How to fix it</b> — set the gutter to at least 0.375 in and enable mirror margins, so odd and even pages get the extra space on the binding side.<br><br>
+    <b>Word:</b> Layout → Margins → Custom Margins → Gutter 0.375 in, Gutter position Left, then tick <i>Mirror margins</i>.<br>
+    <b>Vellum:</b> Book Setup → Margins → Minimum inside margin 0.375 in.<br>
+    <b>InDesign:</b> Document Setup → Margins → Inside 0.375 in, and tick <i>Facing Pages</i>.
+  </div>
+
+  <h2>Everything else passed</h2>
+  <table>
+    <tr><th style="width:34%">Check</th><th style="width:22%">Result</th><th>Detail</th></tr>
+    <tr><td class="rule">Page size</td><td class="ok">PASS</td><td>6.000 × 9.000 in — matches a standard KDP trim</td></tr>
+    <tr><td class="rule">Page count</td><td class="ok">PASS</td><td>60 pages, inside the allowed 24–828 range for this trim</td></tr>
+    <tr><td class="rule">Size consistency</td><td class="ok">PASS</td><td>all 60 pages identical — no stray page sizes</td></tr>
+    <tr><td class="rule">Mirror margins</td><td class="ok">PASS</td><td>odd and even inside margins match (0.200 / 0.200 in)</td></tr>
+    <tr><td class="rule">Font embedding</td><td class="ok">PASS</td><td>1 font, fully embedded — no substitution risk in print</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Method.</b> Every threshold in this report is taken from Amazon KDP's published print
+    specification (Trim Size, Bleed and Margins). Values are measured from the PDF geometry directly,
+    not estimated from screenshots.<br>
+    <b>Scope.</b> Interior pages only. Cover files follow a separate specification (spine width depends
+    on page count and paper stock) and are not covered here.<br>
+    <b>What this report cannot promise.</b> KDP's acceptance also depends on factors outside the file —
+    metadata, rights, cover artwork. This report verifies that the interior geometry and typography meet
+    the published numbers, and re-running it after a fix confirms the numbers are met.
+  </div>
+
+  <div class="foot">
+    <div>kdp-print-checker · 9 automated checks per file</div>
+    <div>Page 1 of 1</div>
+  </div>
+</body></html>

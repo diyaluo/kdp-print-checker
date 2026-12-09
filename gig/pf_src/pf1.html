@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1024px;height:768px;font-family:"Liberation Sans","DejaVu Sans",sans-serif;background:#eef1f6;
+     display:flex;align-items:center;justify-content:center;padding:38px}
+.card{width:100%;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(26,35,51,.13);overflow:hidden}
+.bar{padding:15px 26px;border-bottom:1px solid #e6ebf2;display:flex;justify-content:space-between;align-items:center}
+.bar b{font-size:15px;color:#1a2333;letter-spacing:-.2px}
+.bar span{font-size:11px;color:#93a1b5;font-family:monospace}
+.body{padding:26px}
+.v{display:flex;align-items:center;gap:16px;border-left:5px solid #c0392b;background:#fdf8f8;padding:18px 22px;border-radius:4px}
+.mark{font-size:34px;color:#c0392b;font-weight:bold;line-height:1}
+.big{font-size:19px;font-weight:bold;color:#1a2333}
+.small{font-size:12px;color:#6d7b8d;margin-top:5px}
+.counts{margin-left:auto;display:flex;gap:26px;text-align:center}
+.counts div{font-size:10px;color:#93a1b5;letter-spacing:.05em}
+.counts b{display:block;font-size:25px;letter-spacing:0;margin-bottom:2px}
+.c1 b{color:#c0392b}.c2 b{color:#b7791f}.c3 b{color:#1f7a45}
+.rows{margin-top:22px}
+.row{display:flex;align-items:center;padding:13px 4px;border-bottom:1px solid #eef1f6;font-size:13px}
+.row:last-child{border-bottom:none}
+.row .k{width:150px;color:#6d7b8d;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase}
+.row .val{font-weight:bold;color:#1a2333}
+.bad{color:#c0392b!important;font-weight:bold}
+.ok{color:#1f7a45!important;font-weight:bold}
+</style></head><body>
+<div class="card">
+  <div class="bar"><b>KDP Interior Print Compliance Report</b><span>#KD-20261208-0413 · 60 pages · 6.0 × 9.0 in</span></div>
+  <div class="body">
+    <div class="v">
+      <div class="mark">✗</div>
+      <div>
+        <div class="big">Not compliant — 1 blocking issue</div>
+        <div class="small">The file would be rejected, or print with text lost in the binding.</div>
+      </div>
+      <div class="counts">
+        <div class="c1"><b>1</b>FAIL</div>
+        <div class="c2"><b>0</b>WARN</div>
+        <div class="c3"><b>5</b>PASS</div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="k">Page size</div><div class="val ok">PASS</div><div class="val" style="margin-left:26px;font-weight:400;color:#4a5666">6.000 × 9.000 in — standard trim</div></div>
+      <div class="row"><div class="k">Page count</div><div class="val ok">PASS</div><div class="val" style="margin-left:26px;font-weight:400;color:#4a5666">60 pages, inside 24–828</div></div>
+      <div class="row"><div class="k">Size consistency</div><div class="val ok">PASS</div><div class="val" style="margin-left:26px;font-weight:400;color:#4a5666">all 60 pages identical</div></div>
+      <div class="row"><div class="k">Mirror margins</div><div class="val ok">PASS</div><div class="val" style="margin-left:26px;font-weight:400;color:#4a5666">odd / even inside equal</div></div>
+      <div class="row"><div class="k">Font embedding</div><div class="val ok">PASS</div><div class="val" style="margin-left:26px;font-weight:400;color:#4a5666">1 font, fully embedded</div></div>
+      <div class="row"><div class="k">Inside margin</div><div class="val bad">FAIL</div><div class="val" style="margin-left:26px;font-weight:400;color:#a15555">0.200 in — needs ≥ 0.375 in</div></div>
+    </div>
+  </div>
+</div>
+</body></html>

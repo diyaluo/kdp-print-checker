@@ -1,0 +1,89 @@
+name: build-windows-exe
+
+# 为什么在 GitHub Actions 上编：PyInstaller 不能跨平台交叉编译，
+# Windows exe 只能在 Windows 上打。本地是 Linux，所以借 CI 的 windows runner。
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch poppler (pdfinfo / pdffonts / pdfimages)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $url = "https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip"
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          Invoke-WebRequest -Uri $url -OutFile build\poppler.zip
+          Expand-Archive build\poppler.zip -DestinationPath build\_pop -Force
+          $root = Get-ChildItem build\_pop -Directory | Select-Object -First 1
+          $bin  = Join-Path $root.FullName "Library\bin"
+          if (-not (Test-Path $bin)) { throw "poppler bin not found at $bin" }
+          New-Item -ItemType Directory -Force -Path build\poppler | Out-Null
+          Copy-Item "$bin\*" build\poppler -Recurse -Force
+          $list = Get-ChildItem build\poppler -File | Select-Object -ExpandProperty Name
+          Write-Host "poppler files: $($list.Count)"
+          $list | Where-Object { $_ -match "^(pdfinfo|pdffonts|pdfimages)" } | ForEach-Object { Write-Host "  $_" }
+          if (-not (Test-Path build\poppler\pdfinfo.exe)) { throw "pdfinfo.exe missing" }
+
+      - name: Install PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: Build Basic (KDP interior only)
+        env:
+          BUILD_EDITION: basic
+        run: pyinstaller --clean --noconfirm kdpcheck.spec
+
+      - name: Build Pro (KDP + PDF/A + EPUB)
+        env:
+          BUILD_EDITION: pro
+        run: pyinstaller --clean --noconfirm kdpcheck.spec
+
+      - name: Smoke test — exe must actually run
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          foreach ($exe in @("dist\KDPCheck.exe", "dist\SpecCheck.exe")) {
+            if (-not (Test-Path $exe)) { throw "$exe not built" }
+            Write-Host "=== running $exe ==="
+            # 无参数应打印用法并以非 0 退出（argparse 行为），这证明程序能启动
+            $out = & $exe 2>&1 | Out-String
+            Write-Host ($out.Substring(0, [Math]::Min(400, $out.Length)))
+            if ($out -notmatch "usage|error") { throw "$exe did not respond like a CLI" }
+            # 真正跑一次检查（自带 demo 文件）
+            Write-Host "--- real check ---"
+            $r = & $exe "fixtures\bad_gutter_6x9.pdf" 2>&1 | Out-String
+            Write-Host ($r.Substring(0, [Math]::Min(600, $r.Length)))
+            if ($r -notmatch "PASS|FAIL") { throw "$exe check produced no verdict" }
+          }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item dist\KDPCheck.exe out\
+          Copy-Item dist\SpecCheck.exe out\
+          Copy-Item docs\WINDOWS-README.txt out\README.txt -ErrorAction SilentlyContinue
+          Compress-Archive -Path out\* -DestinationPath kdpcheck-windows.zip -Force
+          Get-Item kdpcheck-windows.zip | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kdpcheck-windows
+          path: |
+            kdpcheck-windows.zip
+            dist/KDPCheck.exe
+            dist/SpecCheck.exe
+          retention-days: 90
