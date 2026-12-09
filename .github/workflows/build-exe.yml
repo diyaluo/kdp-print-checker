@@ -54,6 +54,9 @@ jobs:
           Write-Host "script exit code: $rc"
           if ($rc -eq 9) { throw "checker reported its own failure (poppler missing?)" }
           if ($rc -gt 2) { throw "unexpected exit code $rc" }
+          # PowerShell 会把最后一次外部程序的退出码留成脚本退出码，
+          # 而 rc=1 是"发现 FAIL"的正常结果 → 不加 exit 0 时，断言全过、步骤仍判红。
+          exit 0
 
       - name: Build Basic (KDP interior only)
         env:
@@ -87,6 +90,8 @@ jobs:
             if ($r -notmatch "PASS|FAIL") { throw "$exe check produced no verdict" }
             if ($r -match "not found|自身故障") { throw "$exe lost its bundled poppler" }
           }
+          # 同上：exe 返回 1 表示"发现 FAIL"，是正常结果，不是本步骤失败
+          exit 0
 
       - name: Package
         shell: pwsh
