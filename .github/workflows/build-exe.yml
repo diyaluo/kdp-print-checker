@@ -58,15 +58,20 @@ jobs:
           foreach ($exe in @("dist\KDPCheck.exe", "dist\SpecCheck.exe")) {
             if (-not (Test-Path $exe)) { throw "$exe not built" }
             Write-Host "=== running $exe ==="
-            # 无参数应打印用法并以非 0 退出（argparse 行为），这证明程序能启动
+            # 无参数 = 双击场景：应打印友好提示而不是让 argparse 报错闪退。
+            # 断言按"实际实现的输出"写：之前用 usage|error 判定，
+            # 加了友好提示后输出里这两个词都不出现 → 断言假失败过一次。
             $out = & $exe 2>&1 | Out-String
             Write-Host ($out.Substring(0, [Math]::Min(400, $out.Length)))
-            if ($out -notmatch "usage|error") { throw "$exe did not respond like a CLI" }
-            # 真正跑一次检查（自带 demo 文件）
+            if ($out -notmatch "Compliance Checker|Drag a PDF") {
+              throw "$exe did not print the drag-and-drop hint"
+            }
+            # 真正跑一次检查（自带 demo 文件）——这是唯一能证明 poppler 被打进包里的判据
             Write-Host "--- real check ---"
             $r = & $exe "fixtures\bad_gutter_6x9.pdf" 2>&1 | Out-String
             Write-Host ($r.Substring(0, [Math]::Min(600, $r.Length)))
             if ($r -notmatch "PASS|FAIL") { throw "$exe check produced no verdict" }
+            if ($r -match "not found|自身故障") { throw "$exe lost its bundled poppler" }
           }
 
       - name: Package
