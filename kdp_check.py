@@ -93,7 +93,7 @@ class Report:
 
 
 # ---------- 外部工具定位（打包版优先用自带 poppler） ----------
-_POPPLER_SUBDIRS = ("poppler", "poppler/Library/bin", "poppler/bin", "bin")
+_POPPLER_SUBDIRS = ("poppler", "poppler/Library/bin", "poppler/bin", "bin", "build/poppler")
 
 def _bin(name: str) -> str | None:
     """定位 poppler 工具：先找打包目录/脚本同目录自带的，再回退系统 PATH。
@@ -443,6 +443,14 @@ USAGE_HINT = """KDP Print Compliance Checker
 
 
 def main() -> int:
+    # Windows 控制台默认 cp936，直接 print 中文会变成乱码。
+    # reconfigure 到 UTF-8 后至少不会花屏；真正面向国际买家时输出用英文。
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            pass
+
     exe = os.path.basename(sys.argv[0]) or "KDPCheck.exe"
 
     # 双击运行（无参数）：给提示而不是让 argparse 报错闪一下就没了
